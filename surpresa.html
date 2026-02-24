@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para Você Yamin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #120000 0%, #000000 70%);
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fundo vermelho animado */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,0,0,0.2), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(120,0,0,0.2), transparent 40%);
+    animation: brilho 6s infinite alternate ease-in-out;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes brilho {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Corações */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(255, 0, 0, 0.6);
+    font-size: 20px;
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Slider */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    margin-top: 20px;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.slide img {
+    width: 90%;
+    max-width: 400px;
+    height: 60%;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+    transition: transform 3s ease;
+}
+
+.slide.active img {
+    transform: scale(1.05);
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.texto {
+    font-size: 18px;
+    max-width: 400px;
+    line-height: 1.6;
+    color: #ffcccc;
+    text-shadow: 0 0 8px rgba(255,0,0,0.4);
+}
+
+.spotify-embed {
+    margin-top: 20px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    height: 80px;
+    border: none;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="slider-container">
+
+    <div class="slide active">
+        <img src="Imagens/1.jpg" />
+        <div class="texto">Desde o primeiro momento, eu soube que você era especial e obrigado por nunca desistir de mim amor eu te amo ❤️</div>
+    </div>
+
+    <div class="slide">
+        <img src="Imagens/2.jpg" style="object-position: center 25%;" />
+        <div class="texto">Seu sorriso é o meu lugar favorito no mundo e eu luto para ser melhor por você meu amor 🌍💖</div>
+    </div>
+
+    <div class="slide">
+        <img src="Imagens/3.jpg" />
+        <div class="texto">Cada momento ao seu lado é inesquecível e cada apelidinho é especial ✨</div>
+    </div>
+
+    <div class="slide">
+        <img src="Imagens/4.jpg" />
+        <div class="texto">Você transforma dias comuns em memórias mágicas 💕</div>
+    </div>
+
+    <div class="slide">
+        <img src="Imagens/5.jpg" />
+        <div class="texto">Eu te amo hoje, amanhã e para sempre ❤️</div>
+    </div>
+
+    <div class="slide">
+        <img src="Imagens/6.jpg" />
+        <div class="texto">Obrigado meu amor por tudo que você fez na minha vida e obrigado por me salvar 💕</div>
+    </div>
+
+    <div class="slide">
+        <div class="texto" style="font-size:22px;">
+            Feito com amor pela panquequinha 🥞
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <iframe 
+        class="spotify-embed"
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/0kpyiEcH82ni9TuuZYxKzL?utm_source=generator&theme=0"
+        width="100%"
+        height="352"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+    </iframe>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+
+function nextSlide() {
+
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+
+    const isLast = index === slides.length - 1;
+    const delay = isLast ? 8000 : 6000;
+
+    setTimeout(nextSlide, delay);
+}
+
+setTimeout(nextSlide, 6000);
+
+/* Criar corações */
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(criarCoracao, 800);
+</script>
+
+</body>
+</html>
